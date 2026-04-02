@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KRISHI</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="header-title" data-i18n="title" style="display:flex; align-items:center;">
+                    <img src="krishi.png" alt="KRISHI Logo" style="height: 32px; width: auto; object-fit: contain; margin-right: 8px;"> KRISHI
+                </div>
+                <div class="header-controls">
+                    <button id="themeToggleBtn" class="button btn-outline" style="padding: 0.5rem; display: flex; align-items: center; justify-content: center; border:none; box-shadow:none; font-size:1.2rem; cursor:pointer;" onclick="toggleTheme()" aria-label="Toggle Theme">🌙</button>
+                    <select id="languageSelect" aria-label="Language">
+                        <option value="en">English</option>
+                        <option value="kn">ಕನ್ನಡ (Kannada)</option>
+                        <option value="hi">हिंदी (Hindi)</option>
+                        <option value="ta">தமிழ் (Tamil)</option>
+                        <option value="te">తెలుగు (Telugu)</option>
+                    </select>
+                    <div id="authSection" style="display: flex; flex-direction: column; align-items: flex-end; gap: 0.5rem;">
+                        <a href="auth.html" class="button btn-outline" id="loginBtn" data-i18n="register_login">Register / Login</a>
+                    </div>
+                </div>
+            </div>
+            <nav class="main-nav">
+                <a href="index.html" class="nav-link" data-i18n="nav_dashboard">Dashboard</a>
+                <a href="marketplace.html" class="nav-link active" data-i18n="nav_marketplace">Marketplace</a>
+                <a href="traceability.html" class="nav-link" data-i18n="nav_traceability">Traceability</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Global Search -->
+    <section class="global-search">
+        <div class="container">
+            <div class="search-bar-container">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" data-i18n-placeholder="search_placeholder" placeholder="Search by Farmer ID" aria-label="Search by Farmer ID">
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="dashboard-layout">
+            
+            <!-- LEFT PANEL -->
+            <aside class="left-panel">
+                
+                <!-- Create Listing -->
+                <div class="card" id="farmerListingSection" style="display: none;">
+                    <h3 class="card-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20v-8m0 0V4m0 8h8m-8 0H4"></path></svg>
+                        <span data-i18n="create_listing">Create Listing (Farmer Only)</span>
+                    </h3>
+                    <form onsubmit="event.preventDefault(); document.getElementById('blockchainSuccess').style.display='flex'">
+                        <div class="form-group">
+                            <label data-i18n="crop_name">Crop Name</label>
+                            <input type="text" data-i18n-placeholder="enter_crop" placeholder="Enter crop name" required>
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="quantity">Quantity</label>
+                            <input type="text" placeholder="e.g. 500 Quintals" required>
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="expected_price">Expected Price (per Qtl)</label>
+                            <input type="number" placeholder="₹" required>
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="harvest_date">Harvest Date</label>
+                            <input type="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label data-i18n="organic_status">Organic Status</label>
+                            <select required>
+                                <option value="Organic" data-i18n="organic">Organic</option>
+                                <option value="Non-Organic" data-i18n="non_organic">Non-organic</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="button btn-primary" style="width: 100%;" data-i18n="submit_listing">Submit Listing</button>
+                        
+                        <div id="blockchainSuccess" style="display: none; margin-top: 1rem; color: var(--success); font-size: 0.85rem; font-weight: 600; align-items: center; gap: 0.5rem; justify-content: center; background: #e8f5e9; padding: 0.5rem; border-radius: var(--radius);">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                            <span data-i18n="stored_on_blockchain">Stored on Blockchain</span>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Payment Confirmation -->
+                <div class="card">
+                    <h3 class="card-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"></rect><line x1="1" y1="10" x2="23" y2="10"></line></svg>
+                        <span data-i18n="payment_confirmation">Payment Confirmation</span>
+                    </h3>
+                    <div class="status-list">
+                        <button class="button btn-outline" style="width: 100%; border-color: var(--success); color: var(--success);" data-i18n="buyer_paid">Buyer marked as Paid ✅</button>
+                        <button class="button btn-outline" style="width: 100%; border-color: var(--primary); color: var(--primary);" data-i18n="seller_received">Seller confirmed Received ✅</button>
+                    </div>
+                    <div style="margin-top: 1rem; color: var(--text-muted); font-size: 0.85rem; text-align: center;">
+                        <span data-i18n="stored_ledger">Stored on Blockchain Ledger</span>
+                    </div>
+                </div>
+
+            </aside>
+
+            <!-- RIGHT PANEL -->
+            <section class="right-panel">
+                
+                <!-- Browse Listings -->
+                <div class="card">
+                    <h3 class="card-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+                        <span data-i18n="browse_listings">Browse Listings</span>
+                    </h3>
+                    
+                    <div class="fairness-grid">
+                        
+                        <div class="fairness-card" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                            <h4 style="color: var(--text); display: flex; align-items: center; justify-content: space-between;">
+                                <span>FARM-Karnataka-7789</span>
+                                <span class="badge badge-success" data-i18n="organic">Organic</span>
+                            </h4>
+                            <div class="status-item" style="padding: 0; background: transparent;">
+                                <span data-i18n="crop_name">Crop Name</span>
+                                <strong data-i18n="val_wheat">Wheat</strong>
+                            </div>
+                            <div class="status-item" style="padding: 0; background: transparent;">
+                                <span data-i18n="quantity">Quantity</span>
+                                <strong data-i18n="val_100_qtl">100 Qtl</strong>
+                            </div>
+                            <div class="status-item" style="padding: 0; background: transparent;">
+                                <span data-i18n="expected_price">Price</span>
+                                <strong data-i18n="val_price_2000">₹ 2,000 / Qtl</strong>
+                            </div>
+                            <div class="status-item" style="padding: 0; background: transparent; margin-bottom: 0.5rem;">
+                                <span data-i18n="location">Location</span>
+                                <strong data-i18n="val_sehore_mp">Tumkur, Karnataka</strong>
+                            </div>
+                            <button class="button btn-primary" style="width: 100%;" onclick="document.getElementById('agreementModal').style.display='flex'" data-i18n="make_agreement">Make Agreement</button>
+                        </div>
+
+                        <div class="fairness-card" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                            <h4 style="color: var(--text); display: flex; align-items: center; justify-content: space-between;">
+                                <span>FARM-GUJ-4521</span>
+                                <span class="badge badge-neutral" data-i18n="non_organic">Non-organic</span>
+                            </h4>
+                            <div class="status-item" style="padding: 0; background: transparent;">
+                                <span data-i18n="crop_name">Crop Name</span>
+                                <strong>Tomato</strong>
+                            </div>
+                            <div class="status-item" style="padding: 0; background: transparent;">
+                                <span data-i18n="quantity">Quantity</span>
+                                <strong data-i18n="val_50_qtl">50 Qtl</strong>
+                            </div>
+                            <div class="status-item" style="padding: 0; background: transparent;">
+                                <span data-i18n="expected_price">Price</span>
+                                <strong>₹ 2,200 / Qtl</strong>
+                            </div>
+                            <div class="status-item" style="padding: 0; background: transparent; margin-bottom: 0.5rem;">
+                                <span data-i18n="location">Location</span>
+                                <strong>Indore, Karnataka</strong>
+                            </div>
+                            <button class="button btn-primary" style="width: 100%;" data-i18n="make_agreement">Make Agreement</button>
+                        </div>
+                        
+                    </div>
+                </div>
+
+            </section>
+        </div>
+    </main>
+
+    <!-- Agreement Modal (Professional Style) -->
+    <div id="agreementModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 10000; justify-content: center; align-items: center; backdrop-filter: blur(4px);">
+        <div class="card" style="width: 90%; max-width: 420px; text-align: center; padding: 2.5rem 2rem; position: relative; animation: pop-in 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);">
+            <div style="width: 60px; height: 60px; background: #e8f5e9; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem auto;">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--success)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            </div>
+            
+            <h3 style="margin-bottom: 0.75rem; color: var(--text); font-size: 1.3rem;" data-i18n="modal_title">Official Proposal Initiated</h3>
+            
+            <p style="color: var(--text-muted); font-size: 0.95rem; margin-bottom: 2rem; line-height: 1.6;" data-i18n="modal_desc">
+                The contract terms have been formally submitted to the selected Farmer ID for review.<br><br>
+                Once the primary producer accepts the conditions, this agreement will be cryptographically secured on the digital ledger.
+            </p>
+            
+            <button class="button btn-primary" style="width: 100%; padding: 0.8rem; font-weight: 600;" onclick="document.getElementById('agreementModal').style.display='none'" data-i18n="modal_ack">Acknowledge Request</button>
+        </div>
+    </div>
+
+    <!-- Chatbot Fixed Floating Widget -->
+    <div class="chatbot-container">
+        <!-- Floating Chat Button -->
+        <button class="chat-toggle-btn" id="chatToggleBtn" onclick="toggleChat()" aria-label="Open Chat">
+            <img src="bot-logo.png" alt="Chat Bot Logo" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">
+        </button>
+
+        <!-- Chat Window popup -->
+        <div class="chat-window-popup card" id="chatBody" style="display: none;">
+            <!-- standard chat window content via script.js -->
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="api.js"></script>
+    <script src="marketplace-handler.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const chatBody = document.getElementById('chatBody');
+            chatBody.innerHTML = `
+            <div class="chat-header" style="background: var(--primary); color: white; padding: 1rem; border-radius: var(--radius) var(--radius) 0 0; display: flex; justify-content: space-between; align-items: center; margin: -1.5rem -1.5rem 0 -1.5rem; margin-bottom: 1rem;">
+                <h3 style="margin: 0; font-size: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                    <span data-i18n="agro_assistant">Agro Assistant</span>
+                </h3>
+                <button onclick="toggleChat()" style="background:none; border:none; color:white; font-size: 1.5rem; cursor:pointer;" aria-label="Close">&times;</button>
+            </div>
+            <div class="chat-body-content" style="height: 250px; overflow-y: auto; display: flex; flex-direction: column; gap: 0.8rem; background-color: var(--background); margin: 0 -1.5rem; padding: 1rem;">
+                <div class="chat-message bot" style="background-color: var(--white); padding: 0.75rem; border-radius: var(--radius); font-size: 0.9rem; box-shadow: var(--shadow); align-self: flex-start; max-width: 85%;">
+                    <span data-i18n="chat_msg">Hello! How can I help you today?</span>
+                </div>
+            </div>
+            <div style="padding-top: 1rem;">
+                <input type="text" data-i18n-placeholder="chat_placeholder" placeholder="Type a message..." style="width: 100%; padding: 0.75rem; border: 1px solid var(--border); border-radius: 20px; outline: none; font-size: 0.9rem;">
+            </div>`;
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

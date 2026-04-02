@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KRISHI</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .trace-header {
+            text-align: center;
+            padding: 2.5rem 0;
+            background: linear-gradient(135deg, var(--primary) 0%, #2980b9 100%);
+            color: white;
+            border-bottom: 1px solid var(--border);
+        }
+        .trace-header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="header-title" data-i18n="title" style="display:flex; align-items:center;">
+                    <img src="krishi.png" alt="KRISHI Logo" style="height: 32px; width: auto; object-fit: contain; margin-right: 8px;"> KRISHI
+                </div>
+                <div class="header-controls">
+                    <button id="themeToggleBtn" class="button btn-outline" style="padding: 0.5rem; display: flex; align-items: center; justify-content: center; border:none; box-shadow:none; font-size:1.2rem; cursor:pointer;" onclick="toggleTheme()" aria-label="Toggle Theme">🌙</button>
+                    <select id="languageSelect" aria-label="Language">
+                        <option value="en">English</option>
+                        <option value="kn">ಕನ್ನಡ (Kannada)</option>
+                        <option value="hi">हिंदी (Hindi)</option>
+                        <option value="ta">தமிழ் (Tamil)</option>
+                        <option value="te">తెలుగు (Telugu)</option>
+                    </select>
+                    <div id="authSection" style="display: flex; flex-direction: column; align-items: flex-end; gap: 0.5rem;">
+                        <a href="auth.html" class="button btn-outline" id="loginBtn" data-i18n="register_login">Register / Login</a>
+                    </div>
+                </div>
+            </div>
+            <nav class="main-nav">
+                <a href="index.html" class="nav-link" data-i18n="nav_dashboard">Dashboard</a>
+                <a href="marketplace.html" class="nav-link" data-i18n="nav_marketplace">Marketplace</a>
+                <a href="traceability.html" class="nav-link active" data-i18n="nav_traceability">Traceability</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="trace-header">
+        <div class="container">
+            <h1 data-i18n="track_food_journey">Track Your Food Journey</h1>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container" style="padding-top: 2rem;">
+        <div class="dashboard-layout">
+            
+            <!-- LEFT PANEL -->
+            <aside class="left-panel">
+                
+                <!-- Batch Validation Input -->
+                <div class="card">
+                    <h3 class="card-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><path d="M22 6l-10 7L2 6"></path></svg>
+                        <span data-i18n="enter_batch_id">Batch Input</span>
+                    </h3>
+                    <div class="form-group">
+                        <input type="text" data-i18n-placeholder="batch_placeholder" placeholder="e.g. BATCH-2024-001" aria-label="Enter Batch ID">
+                    </div>
+                    <div class="batch-buttons">
+                        <button class="button btn-primary" data-i18n="enter_scan">Enter Scan</button>
+                        <button class="button btn-secondary" data-i18n="qr_scan">QR Scan</button>
+                    </div>
+                </div>
+
+                <!-- Blockchain Verified Panel -->
+                <div class="card fairness-card blockchain-panel" style="margin-top: 2rem;">
+                    <div class="blockchain-header">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        <span data-i18n="verified_blockchain_network">Verified on Blockchain Network ✅</span>
+                    </div>
+                    <div class="blockchain-info">
+                        <p><strong data-i18n="transaction_ref">Transaction Hash:</strong> 0x4B2FA83A92CEF34...</p>
+                        <p><strong data-i18n="batch_id">Batch ID:</strong> BATCH-2024-001</p>
+                        <p><strong data-i18n="timestamp">Timestamp:</strong> 2024-10-23 09:41:22 UTC</p>
+                        <p style="color:var(--success); margin-top:0.5rem; font-weight:600;" data-i18n="tamper_proof">Secure & Tamper-proof Record</p>
+                    </div>
+                </div>
+
+            </aside>
+
+            <!-- RIGHT PANEL -->
+            <section class="right-panel">
+                
+                <!-- Output Display Details -->
+                <div class="card">
+                    <h3 class="card-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                        <span data-i18n="output_display">Output Display</span>
+                    </h3>
+                    <div class="details-grid">
+                        <div class="detail-item">
+                            <span class="detail-label" data-i18n="farmer">Farmer Name</span>
+                            <span class="detail-value">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="7" r="4"></circle></svg>
+                                <span data-i18n="val_rajesh">Rajesh Kumar</span>
+                            </span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label" data-i18n="location">Location</span>
+                            <span class="detail-value">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg data-i18n="val_sehore_mp">Tumkur, Karnataka</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label" data-i18n="harvest_date">Harvest Date</span>
+                            <span class="detail-value">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg data-i18n="val_date_harvest">22 Oct 2024</span>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <span class="detail-label" data-i18n="pesticide_usage">Pesticide Usage</span>
+                            <span class="detail-value">
+                                🪴 <span data-i18n="organic">Organic</span>
+                            </span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label" data-i18n="storage_temp">Storage Temperature</span>
+                            <span class="detail-value">
+                                🌡️ 18°C
+                            </span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label" data-i18n="transport_stage">Transport Stage</span>
+                            <span class="detail-value">
+                                🚚 <span data-i18n="transported">Transported</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- Supply Chain Timeline -->
+                    <div class="timeline" style="margin-top: 2rem;">
+                        <div class="timeline-progress" style="width: 100%;"></div>
+                        <div class="timeline-step completed">
+                            <div class="timeline-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+                            <span class="timeline-label" data-i18n="harvested">Harvested</span>
+                        </div>
+                        <div class="timeline-step completed">
+                            <div class="timeline-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+                            <span class="timeline-label" data-i18n="stored">Stored</span>
+                        </div>
+                        <div class="timeline-step completed">
+                            <div class="timeline-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg></div>
+                            <span class="timeline-label" data-i18n="transported">Transported</span>
+                        </div>
+                        <div class="timeline-step completed">
+                            <div class="timeline-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg></div>
+                            <span class="timeline-label" data-i18n="delivered">Delivered</span>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+        </div>
+    </main>
+
+    <!-- Chatbot Fixed Floating Widget -->
+    <div class="chatbot-container">
+        <!-- Floating Chat Button -->
+        <button class="chat-toggle-btn" id="chatToggleBtn" onclick="toggleChat()" aria-label="Open Chat">
+            <img src="bot-logo.png" alt="Chat Bot Logo" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">
+        </button>
+
+        <!-- Chat Window popup -->
+        <div class="chat-window-popup card" id="chatBody" style="display: none;">
+            <!-- standard chat window content via script.js -->
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="api.js"></script>
+    <script src="traceability-handler.js"></script>
+    <!-- Ensure logic replicates chat UI -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const chatBody = document.getElementById('chatBody');
+            chatBody.innerHTML = `
+            <div class="chat-header" style="background: var(--primary); color: white; padding: 1rem; border-radius: var(--radius) var(--radius) 0 0; display: flex; justify-content: space-between; align-items: center; margin: -1.5rem -1.5rem 0 -1.5rem; margin-bottom: 1rem;">
+                <h3 style="margin: 0; font-size: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                    <span data-i18n="agro_assistant">Agro Assistant</span>
+                </h3>
+                <button onclick="toggleChat()" style="background:none; border:none; color:white; font-size: 1.5rem; cursor:pointer;" aria-label="Close">&times;</button>
+            </div>
+            <div class="chat-body-content" style="height: 250px; overflow-y: auto; display: flex; flex-direction: column; gap: 0.8rem; background-color: var(--background); margin: 0 -1.5rem; padding: 1rem;">
+                <div class="chat-message bot" style="background-color: var(--white); padding: 0.75rem; border-radius: var(--radius); font-size: 0.9rem; box-shadow: var(--shadow); align-self: flex-start; max-width: 85%;">
+                    <span data-i18n="chat_msg">Hello! How can I help you today?</span>
+                </div>
+            </div>
+            <div style="padding-top: 1rem;">
+                <input type="text" data-i18n-placeholder="chat_placeholder" placeholder="Type a message..." style="width: 100%; padding: 0.75rem; border: 1px solid var(--border); border-radius: 20px; outline: none; font-size: 0.9rem;">
+            </div>`;
+        });
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>

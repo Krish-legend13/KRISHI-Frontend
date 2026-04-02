@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KRISHI</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .price-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .price-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.75rem;
+            background-color: var(--background);
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+        .ai-result {
+            padding: 1rem;
+            background-color: #f0f4f8;
+            border-left: 4px solid var(--primary);
+            border-radius: 4px;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="header-title" data-i18n="title" style="display:flex; align-items:center;">
+                    <img src="krishi.png" alt="KRISHI Logo" style="height: 32px; width: auto; object-fit: contain; margin-right: 8px;"> KRISHI
+                </div>
+                <div class="header-controls">
+                    <button id="themeToggleBtn" class="button btn-outline" style="padding: 0.5rem; display: flex; align-items: center; justify-content: center; border:none; box-shadow:none; font-size:1.2rem; cursor:pointer;" onclick="toggleTheme()" aria-label="Toggle Theme">🌙</button>
+                    <select id="languageSelect" aria-label="Language">
+                        <option value="en">English</option>
+                        <option value="kn">ಕನ್ನಡ (Kannada)</option>
+                        <option value="hi">हिंदी (Hindi)</option>
+                        <option value="ta">தமிழ் (Tamil)</option>
+                        <option value="te">తెలుగు (Telugu)</option>
+                    </select>
+                    <div id="authSection" style="display: flex; flex-direction: column; align-items: flex-end; gap: 0.5rem;">
+                        <a href="auth.html" class="button btn-outline" id="loginBtn" data-i18n="register_login">Register / Login</a>
+                    </div>
+                </div>
+            </div>
+            <nav class="main-nav">
+                <a href="index.html" class="nav-link active" data-i18n="nav_dashboard">Dashboard</a>
+                <a href="marketplace.html" class="nav-link" data-i18n="nav_marketplace">Marketplace</a>
+                <a href="traceability.html" class="nav-link" data-i18n="nav_traceability">Traceability</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Global Search -->
+    <section class="global-search">
+        <div class="container">
+            <div class="search-bar-container">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <input type="text" data-i18n-placeholder="search_placeholder" placeholder="Search by Farmer ID" aria-label="Search by Farmer ID">
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="container">
+        <div class="dashboard-layout">
+            
+            <!-- LEFT PANEL -->
+            <aside class="left-panel">
+                
+                <!-- Current Crop Prices Section -->
+                <div class="card">
+                    <h3 class="card-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+                        <span data-i18n="current_prices">Current Crop Prices</span>
+                    </h3>
+                    <div class="price-list">
+                        <div class="price-item">
+                            <span data-i18n="tomato">Tomato</span>
+                            <span class="badge badge-success">₹ 22 / kg</span>
+                        </div>
+                        <div class="price-item">
+                            <span data-i18n="rice">Rice</span>
+                            <span class="badge badge-success">₹ 18 / kg</span>
+                        </div>
+                        <div class="price-item">
+                            <span data-i18n="onion">Onion</span>
+                            <span class="badge badge-warning">₹ 30 / kg</span>
+                        </div>
+                    </div>
+                    <div style="margin-top: 1rem; color: var(--success); font-size: 0.85rem; font-weight: 600; display: flex; align-items: center; gap: 0.5rem;">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                        <span data-i18n="verified_blockchain">Verified via Blockchain Ledger</span>
+                    </div>
+                </div>
+
+                <!-- AI Price Forecast Engine -->
+                <div class="card">
+                    <h3 class="card-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                        <span data-i18n="ai_price_forecast">AI Price Forecast Engine</span>
+                    </h3>
+                    <div class="form-group">
+                        <label data-i18n="crop_name">Crop Name</label>
+                        <input type="text" value="Tomato" data-i18n-value="val_tomato" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="location">Location</label>
+                        <input type="text" value="Tumkur, Karnataka" data-i18n-value="val_sehore_mp" readonly>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="season">Season</label>
+                        <input type="text" value="Rabi" data-i18n-value="val_rabi" readonly>
+                    </div>
+                    <button class="button btn-outline" style="width: 100%;" data-i18n="generate_forecast">Generate Forecast</button>
+                    
+                    <div class="ai-result">
+                        <div class="status-item" style="background: transparent; padding: 0; margin-bottom: 0.5rem;">
+                            <span data-i18n="expected_price">Expected Price</span>
+                            <span style="font-weight: 700; color: var(--text);" data-i18n="val_price_27">₹ 27 / kg</span>
+                        </div>
+                        <div class="status-item" style="background: transparent; padding: 0;">
+                            <span data-i18n="confidence">Confidence</span>
+                            <span class="badge badge-warning" data-i18n="medium">Medium</span>
+                        </div>
+                    </div>
+                </div>
+
+
+            </aside>
+
+            <!-- RIGHT PANEL -->
+            <section class="right-panel">
+                
+                <!-- Status Card (Existing from index.html) -->
+                <div class="card">
+                    <h3 class="card-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                        <span data-i18n="status">Status</span>
+                    </h3>
+                    <div class="status-list">
+                        <div class="status-item">
+                            <span data-i18n="predicted_price">Predicted Price</span>
+                            <span class="badge badge-success">₹ 1,250 / qtl</span>
+                        </div>
+                        <div class="status-item">
+                            <span data-i18n="demand_level">Demand Level</span>
+                            <span class="badge badge-warning" data-i18n="high">High</span>
+                        </div>
+                        <div class="status-item">
+                            <span data-i18n="exploitation_indicator">Exploitation Indicator</span>
+                            <span class="badge badge-neutral" data-i18n="minimal">Minimal</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Crop Recommendation Tool -->
+                <div class="card">
+                    <h3 class="card-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path></svg>
+                        <span data-i18n="crop_recommendation">Crop Recommendation Tool</span>
+                    </h3>
+                    <div class="details-grid" style="margin-bottom: 1.5rem;">
+                         <div class="form-group" style="margin-bottom: 0;">
+                            <label data-i18n="soil_type">Soil Type</label>
+                            <input type="text" value="Black Soil" data-i18n-value="val_black_soil" readonly>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label data-i18n="previous_crop">Previous Crop</label>
+                            <input type="text" value="Soybean" data-i18n-value="val_soybean" readonly>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label data-i18n="location">Location</label>
+                            <input type="text" value="Tumkur" data-i18n-value="val_sehore" readonly>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label data-i18n="season">Season</label>
+                            <input type="text" value="Rabi" data-i18n-value="val_rabi" readonly>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 0;">
+                            <label data-i18n="rainfall">Rainfall</label>
+                            <input type="text" value="Moderate" data-i18n-value="val_moderate" readonly>
+                        </div>
+                    </div>
+                    <button class="button btn-outline" style="width: 100%; margin-bottom: 1rem;" data-i18n="get_recommendation">Get Recommendation</button>
+
+                    <div class="ai-result">
+                        <div class="status-item" style="background: transparent; padding: 0; margin-bottom: 0.5rem;">
+                            <span data-i18n="recommended_crop">Recommended Crop</span>
+                            <span style="font-weight: 700; color: var(--primary);" data-i18n="val_wheat">Wheat</span>
+                        </div>
+                        <div class="status-item" style="background: transparent; padding: 0; margin-bottom: 0.5rem;">
+                            <span data-i18n="demand_level">Demand Level</span>
+                            <span class="badge badge-success" data-i18n="high">High</span>
+                        </div>
+                        <div class="status-item" style="background: transparent; padding: 0;">
+                            <span data-i18n="risk_level">Risk Level</span>
+                            <span class="badge badge-success" data-i18n="low">Low</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fairness Analysis Section -->
+                <div class="card">
+                    <h3 class="card-title">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                        <span data-i18n="fairness">Fairness Analysis</span>
+                    </h3>
+                    
+                    <div class="fairness-grid">
+                        <div class="fairness-card">
+                            <h4 data-i18n="farmer_retail_price">Farmer Price vs Retail Price</h4>
+                            <div class="chart-placeholder">
+                                <div class="bar" style="height: 40%;"><span style="color:var(--text-muted)" data-i18n="farmer">Farmer</span></div>
+                                <div class="bar" style="height: 60%; background-color:#8e44ad;"><span style="color:var(--text-muted)" data-i18n="wholesale">Wholesale</span></div>
+                                <div class="bar" style="height: 100%; background-color:var(--warning);"><span style="color:var(--text-muted)" data-i18n="retail">Retail</span></div>
+                            </div>
+                        </div>
+
+                        <div class="fairness-card">
+                            <h4 data-i18n="weather_impact">Weather Impact</h4>
+                            <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom: 1rem;" data-i18n="weather_desc">Recent heavy rainfall in Tumkur district has slightly disrupted transport, causing a minor logistical delay.</p>
+                            <span class="badge badge-warning" data-i18n="moderate_impact">Moderate Impact</span>
+                        </div>
+                    </div>
+                </div>
+
+
+            </section>
+        </div>
+    </main>
+
+    <!-- Chatbot Fixed Floating Widget -->
+    <div class="chatbot-container">
+        <!-- Floating Chat Button -->
+        <button class="chat-toggle-btn" id="chatToggleBtn" onclick="toggleChat()" aria-label="Open Chat">
+            <img src="bot-logo.png" alt="Chat Bot Logo" style="width: 100%; height: 100%; border-radius: 50%; object-fit: cover;">
+        </button>
+
+        <!-- Chat Window popup -->
+        <div class="chat-window-popup card" id="chatBody" style="display: none;">
+            <div class="chat-header" style="background: var(--primary); color: white; padding: 1rem; border-radius: var(--radius) var(--radius) 0 0; display: flex; justify-content: space-between; align-items: center; margin: -1.5rem -1.5rem 0 -1.5rem; margin-bottom: 1rem;">
+                <h3 style="margin: 0; font-size: 1rem; display: flex; align-items: center; gap: 0.5rem;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+                    <span data-i18n="agro_assistant">Agro Assistant</span>
+                </h3>
+                <button onclick="toggleChat()" style="background:none; border:none; color:white; font-size: 1.5rem; cursor:pointer;" aria-label="Close">&times;</button>
+            </div>
+            <div class="chat-body-content" style="height: 250px; overflow-y: auto; display: flex; flex-direction: column; gap: 0.8rem; background-color: var(--background); margin: 0 -1.5rem; padding: 1rem;">
+                <div class="chat-message bot" style="background-color: var(--white); padding: 0.75rem; border-radius: var(--radius); font-size: 0.9rem; box-shadow: var(--shadow); align-self: flex-start; max-width: 85%;">
+                    <span data-i18n="chat_msg">Hello! How can I help you today?</span>
+                </div>
+            </div>
+            <div style="padding-top: 1rem;">
+                <input type="text" data-i18n-placeholder="chat_placeholder" placeholder="Type a message..." style="width: 100%; padding: 0.75rem; border: 1px solid var(--border); border-radius: 20px; outline: none; font-size: 0.9rem;">
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script src="api.js"></script>
+</body>
+</html>
